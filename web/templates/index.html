@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Name.First}} {{.Name.Last}} — {{.Role}}</title>
+  <meta name="description" content="{{.Tagline}}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300..800;1,300..800&display=swap">
+  <link rel="stylesheet" href="/static/css/site.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/static/js/site.js" defer></script>
+</head>
+<body>
+
+<!-- bolle di sfondo: fisse dietro a tutta la pagina -->
+<div class="blobs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Back to top">RB<sup>®</sup></a>
+    <nav class="index" aria-label="Sections">
+      <ol>
+        <li><a href="#about"><span>01</span>about</a></li>
+        <li><a href="#now"><span>02</span>now</a></li>
+        <li><a href="#projects"><span>03</span>projects</a></li>
+        <li><a href="#research"><span>04</span>research</a></li>
+        <li><a href="#stack"><span>05</span>stack</a></li>
+        <li><a href="#education"><span>06</span>education</a></li>
+        <li><a href="#contact"><span>07</span>contact</a></li>
+      </ol>
+    </nav>
+    <div class="header-meta"><span class="live-dot" aria-hidden="true"></span><span id="clock">TRN --:--</span></div>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+</header>
+
+<main>
+
+  <!-- ─────────────── HERO ─────────────── -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <dl class="meta-row reveal">
+        <div><dt>Name—</dt><dd>{{.Name.First}} {{.Name.Last}}</dd></div>
+        <div><dt>Role—</dt><dd>{{.Role}}</dd></div>
+        <div><dt>Based—</dt><dd>{{.Location}}</dd></div>
+        <div><dt>Status—</dt><dd>{{.Status}}</dd></div>
+      </dl>
+
+      <h1 class="hero-title">
+        <span class="line"><span>{{.Name.First}}</span></span>
+        <span class="line"><span><em>{{.Name.Last}}</em><sup>®</sup></span></span>
+      </h1>
+
+      <p class="tagline reveal">{{range $i, $part := split .Tagline " | "}}{{if $i}} <span class="sep" aria-hidden="true">|</span> {{end}}<span class="tag-part">{{$part}}</span>{{end}}</p>
+    </div>
+    <span class="cross cross--tl" aria-hidden="true"></span>
+    <span class="cross cross--tr" aria-hidden="true"></span>
+  </section>
+
+  <!-- ─────────────── 01 ABOUT ─────────────── -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <span class="sec-num">01</span><span class="sec-label">About</span><span class="sec-rule"></span><span class="sec-note">who I am</span>
+      </header>
+
+      <div class="cards cards--3">
+        <article class="card card--wide reveal">
+          <span class="card-top"><span class="p-num">01</span></span>
+          <p class="card-lead">{{.About}}</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-top"><span class="p-num">02</span></span>
+          <h3 class="card-title">Focus</h3>
+          <span class="p-tags">{{range .Focus}}<span>{{.}}</span>{{end}}</span>
+        </article>
+        <article class="card reveal">
+          <span class="card-top"><span class="p-num">03</span></span>
+          <h3 class="card-title">Looking for</h3>
+          <p class="card-text">{{.LookingFor}}</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-top"><span class="p-num">04</span></span>
+          <h3 class="card-title">Languages</h3>
+          <dl class="langs">{{range .Languages}}<div><dt>{{.Name}}</dt><dd>{{.Level}}</dd></div>{{end}}</dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────── 02 NOW ─────────────── -->
+  <section class="section section--dark" id="now">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <span class="sec-num">02</span><span class="sec-label">Now</span><span class="sec-rule"></span><span class="sec-note"><span class="pill"><span class="live-dot"></span>running since {{.Now.Since}}</span></span>
+      </header>
+
+      <h2 class="now-title">
+        <span class="line"><span>{{.Now.Title}}</span></span>
+        <span class="line"><span><em>@{{.Now.Company}}</em></span></span>
+      </h2>
+
+      <div class="now-grid">
+        <dl class="now-meta reveal">
+          <div><dt>client</dt><dd>{{.Now.Client}}</dd></div>
+          <div><dt>since</dt><dd>{{.Now.Since}} → present</dd></div>
+          <div><dt>based</dt><dd>{{.Location}}</dd></div>
+        </dl>
+        <p class="now-summary reveal">{{.Now.Summary}}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────── 03 PROJECTS ─────────────── -->
+  <section class="section" id="projects">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <span class="sec-num">03</span><span class="sec-label">Selected projects</span><span class="sec-rule"></span><span class="sec-note">MSc @ PoliTo</span>
+      </header>
+
+      <p class="statement reveal">Things I've <em>built.</em></p>
+
+      <div class="cards">
+        {{range $i, $p := .Projects}}
+        <a class="card reveal" href="https://github.com/{{$p.Repo}}" target="_blank" rel="noopener">
+          <span class="card-top"><span class="p-num">{{num $i}}</span><span class="p-year">{{$p.Year}}</span></span>
+          <h3 class="card-title">{{$p.Title}}</h3>
+          <p class="card-text">{{$p.Description}}</p>
+          <span class="p-tags">{{range $p.Tags}}<span>{{.}}</span>{{end}}</span>
+          <span class="card-link">github.com/{{$p.Repo}} ↗</span>
+        </a>
+        {{end}}
+      </div>
+
+      {{if .InProgress}}
+      <div class="wip reveal">
+        <p class="wip-label"><span class="live-dot live-dot--orange" aria-hidden="true"></span>in progress</p>
+        {{range .InProgress}}
+        <a class="wip-card" href="https://github.com/{{.Repo}}" target="_blank" rel="noopener">
+          <span class="wip-title">{{.Title}}</span>
+          <span class="wip-desc">{{.Description}}</span>
+          <span class="p-tags">{{range .Tags}}<span>{{.}}</span>{{end}}</span>
+          <span class="p-repo">github.com/{{.Repo}} ↗</span>
+        </a>
+        {{end}}
+      </div>
+      {{end}}
+    </div>
+  </section>
+
+  <!-- ─────────────── 04 RESEARCH ─────────────── -->
+  <section class="section section--rule" id="research">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <span class="sec-num">04</span><span class="sec-label">Research</span><span class="sec-rule"></span><span class="sec-note">papers</span>
+      </header>
+
+      <p class="statement reveal">Where systems meet <em>models.</em></p>
+
+      <div class="cards">
+        {{range $i, $p := .Papers}}
+        <article class="card reveal">
+          <span class="card-top"><span class="p-num">{{num $i}}</span><span class="p-year">{{$p.Year}}</span></span>
+          {{if $p.Venue}}<p class="badge">{{$p.Venue}}</p>{{end}}
+          <h3 class="card-title">{{$p.Title}}</h3>
+          <p class="card-text">{{$p.Summary}}</p>
+          <a class="link" href="https://github.com/{{$p.Repo}}" target="_blank" rel="noopener">code &amp; paper ↗</a>
+        </article>
+        {{end}}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────── 05 STACK ─────────────── -->
+  <section class="section section--dark" id="stack">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <span class="sec-num">05</span><span class="sec-label">Stack</span><span class="sec-rule"></span><span class="sec-note">tools of the trade</span>
+      </header>
+
+      <div class="cards cards--3 cards--stack">
+        {{range $i, $g := .Stack}}
+        <article class="card reveal">
+          <span class="card-top"><span class="p-num">{{num $i}}</span><span class="p-year">{{len $g.Items}} tools</span></span>
+          <h3 class="card-title">{{$g.Label}}</h3>
+          <span class="p-tags">{{range $g.Items}}<span>{{.}}</span>{{end}}</span>
+        </article>
+        {{end}}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────── 06 EDUCATION ─────────────── -->
+  <section class="section" id="education">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <span class="sec-num">06</span><span class="sec-label">Education</span><span class="sec-rule"></span><span class="sec-note">git log --degrees</span>
+      </header>
+
+      <ol class="edu">
+        {{range .Education}}
+        <li class="edu-row reveal">
+          <span class="edu-period">{{.Period}}</span>
+          <span class="edu-main">
+            <span class="edu-degree">{{.Degree}}</span>
+            {{if .Track}}<span class="edu-track">{{.Track}}</span>{{end}}
+          </span>
+          <span class="edu-school">{{.School}}</span>
+          <span class="edu-grade">{{.Grade}}</span>
+        </li>
+        {{end}}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ─────────────── 07 CONTACT ─────────────── -->
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <span class="sec-num">07</span><span class="sec-label">Contact</span><span class="sec-rule"></span><span class="sec-note">open to R&amp;D</span>
+      </header>
+
+      <h2 class="contact-title">
+        <span class="line"><span>Let's build</span></span>
+        <span class="line"><span><em>something.</em></span></span>
+      </h2>
+
+      <ul class="contact-links reveal">
+        <li><button type="button" class="copy-email" data-email="{{.Contact.Email}}" title="Copy {{.Contact.Email}}">Email ⧉</button></li>
+        <li><a href="https://github.com/{{.Contact.GitHub}}" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a href="https://www.linkedin.com/in/{{.Contact.LinkedIn}}/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+      </ul>
+
+      <p class="outro reveal">Liked this site? Fun fact: I built it in <em>about an hour.</em></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span class="barcode" aria-hidden="true"></span>
+    <span>© {{year}} {{.Name.First}} {{.Name.Last}}</span>
+    <span>KISS — Keep it simple, stupid</span>
+    <a href="#top">back to top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

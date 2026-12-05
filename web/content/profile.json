@@ -1,0 +1,119 @@
+{
+  "name": { "first": "Riccardo", "last": "Bellanca" },
+  "role": "Backend Engineer",
+  "location": "Turin, IT",
+  "status": "MSc @ PoliTo",
+  "tagline": "Master's Student in Computer Engineering @ PoliTo | Consultant at Iriscube Reply",
+
+  "about": "Computer Engineering master's student at Politecnico di Torino, specialising in Artificial Intelligence and Data Analytics, and Backend Engineer at Iriscube Reply. I care about solid architectures: systems that are robust and efficient enough to power state-of-the-art AI, from distributed backends to ML infrastructure.",
+  "focus": ["distributed systems", "ML infrastructure", "AI alignment", "backend architecture"],
+  "lookingFor": "R&D opportunities with teams that share scientific rigour",
+  "languages": [
+    { "name": "italian", "level": "native" },
+    { "name": "english", "level": "C1 · IELTS" }
+  ],
+
+  "now": {
+    "title": "Backend Software Engineer",
+    "company": "Iriscube Reply",
+    "client": "Crédit Agricole",
+    "since": "Jun 2026",
+    "summary": "Supporting Crédit Agricole across the full delivery lifecycle of backend solutions: implementation, maintenance, functional and technical analysis, testing and change-request management. Working closely with business and technical stakeholders to ship reliable improvements, with clear validation and documentation."
+  },
+
+  "projects": [
+    {
+      "title": "TUS Resilient Storage Engine",
+      "year": "2025",
+      "description": "High-performance file management system implementing the TUS protocol for resumable uploads. Microservices architecture with hybrid PostgreSQL/MinIO persistence, OAuth2/OIDC security and an asynchronous AI enrichment pipeline over Apache Kafka.",
+      "tags": ["Kotlin", "Spring Boot", "Kafka", "PostgreSQL", "MinIO", "OIDC"],
+      "repo": "riccardobellanca/TUS-Resilient-Storage-Engine"
+    },
+    {
+      "title": "GeoControl System",
+      "year": "2025",
+      "description": "Platform for real-time monitoring and management of virtual perimeters (geofencing) and device fleets. Clean Architecture, RESTful APIs documented with OpenAPI, TypeORM/MySQL persistence, fully containerised with Docker Compose.",
+      "tags": ["TypeScript", "Node.js", "Express", "MySQL", "Docker"],
+      "repo": "riccardobellanca/GeoControl-System"
+    },
+    {
+      "title": "Remote File System",
+      "year": "2026",
+      "description": "Client/server application that mounts a remote filesystem as a local drive. The server exposes files over HTTP with FastAPI; the client mounts them through FUSE on Linux/macOS and WinFSP on Windows.",
+      "tags": ["Rust", "Python", "FastAPI", "FUSE", "WinFSP"],
+      "repo": "riccardobellanca/Remote_File_System"
+    },
+    {
+      "title": "Stuff Happens",
+      "year": "2025",
+      "description": "Full-stack web application built around a card-based misfortune game: React client, Node.js server, OIDC-like session management, a relational database for game history and a real-time game engine.",
+      "tags": ["React", "JavaScript", "Node.js", "SQLite"],
+      "repo": "riccardobellanca/Stuff-Happens"
+    }
+  ],
+
+  "inProgress": [
+    {
+      "title": "Workbench",
+      "year": "2026",
+      "description": "This very site. A Go backend on chi serving server-rendered templates, with a zero-build frontend and content kept in a single JSON file.",
+      "tags": ["Go", "chi", "html/template"],
+      "repo": "riccardobellanca/Workbench"
+    }
+  ],
+
+  "papers": [
+    {
+      "title": "Parameter-Efficient Adaptation of DINOv2 for Sub-Pixel Semantic Correspondence",
+      "year": "2026",
+      "summary": "A modular pipeline enhancing DINOv2 for sub-pixel semantic correspondence through LoRA fine-tuning and curriculum learning. SAM-based segment-aware masking and a novel entropy-driven Adaptive Window Soft-Argmax mitigate clutter, reaching state-of-the-art precision on SPair-71k.",
+      "venue": "",
+      "repo": "riccardobellanca/Parameter-Efficient_Adaptation_of_DINOv2_for_Sub-Pixel_Semantic_Correspondence"
+    },
+    {
+      "title": "Linguistic Bias Analysis in Large Language Models",
+      "year": "2025",
+      "summary": "Investigates covert linguistic bias and occupational stereotyping in LLMs by comparing their treatment of Standard and African American English. Shows that a multi-agent critique framework significantly outperforms standard prompting in mitigating stereotypical outputs.",
+      "venue": "Accepted · Intersectionality Convention — FSE 2026",
+      "repo": "riccardobellanca/Analysis-of-Linguistic-Stereotypes-in-Generative-AI"
+    }
+  ],
+
+  "stack": [
+    { "label": "Languages", "items": ["Java", "Kotlin", "Rust", "Go", "TypeScript", "Python", "SQL"] },
+    { "label": "Backend", "items": ["Spring Boot", "Spring AI", "FastAPI", "Node.js", "Express", "Apache Kafka"] },
+    { "label": "Data & Storage", "items": ["PostgreSQL", "pgvector", "MongoDB", "MinIO", "MySQL", "SQLite"] },
+    { "label": "DevOps & Tools", "items": ["Docker", "Git", "Keycloak", "Azure DevOps", "OpenShift"] },
+    { "label": "AI / ML", "items": ["PyTorch", "Hugging Face", "Scikit-learn", "Pandas", "NumPy", "Weights & Biases"] }
+  ],
+
+  "education": [
+    {
+      "degree": "MSc Computer Engineering",
+      "track": "Artificial Intelligence & Data Analytics",
+      "school": "Politecnico di Torino",
+      "period": "2024 — present",
+      "grade": "avg 27.3/30"
+    },
+    {
+      "degree": "BSc Computer Engineering",
+      "track": "",
+      "school": "Università degli Studi di Palermo",
+      "period": "2021 — 2024",
+      "grade": "108/110 · avg 27/30"
+    },
+    {
+      "degree": "High School Diploma",
+      "track": "Scientific studies",
+      "school": "Liceo Scientifico Benedetto Croce, Palermo",
+      "period": "2016 — 2021",
+      "grade": "100/100 cum laude"
+    }
+  ],
+
+  "contact": {
+    "email": "riky.bellanca@gmail.com",
+    "github": "riccardobellanca",
+    "linkedin": "riccardobellanca"
+  }
+}
